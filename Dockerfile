@@ -34,7 +34,7 @@ RUN cargo build --release
 
 
 ## runtime
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 
 # ca-certificates provides the trust store that both the DoH check and the DoT
 # and certificate checks verify against. Without it every check fails closed.
