@@ -120,7 +120,10 @@ impl Prober {
         // certificate checks agree about what a valid chain is. Two trust
         // stores would let one monitor call a certificate good and another
         // call the same certificate bad.
-        let tls = ClientConfig::builder()
+        let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+        let tls = ClientConfig::builder_with_provider(provider)
+            .with_safe_default_protocol_versions()
+            .context("could not build TLS config")?
             .with_platform_verifier()
             .context("could not build TLS config")?
             .with_no_client_auth();
